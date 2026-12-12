@@ -4,7 +4,7 @@ Türkçe, koyu fantezi temalı, desktop-first Dungeon Master kontrol merkezi. İ
 
 ## GitHub Pages
 
-Canlı prototip: **https://ersoykadir.github.io/DMCopilot/**
+Yayın adresi (Pages etkinleştirildiğinde): **https://ersoykadir.github.io/DMCopilot/**
 
 Uygulama yalnızca statik dosyalarla da çalışır; GitHub Pages üzerinde Node.js sunucusu gerekmez. Göreli varlık yolları `/DMCopilot/` alt dizinini destekler; combat ekranı `#combat` ile açılır. `.nojekyll` dosyası doğrudan statik yayın sağlar.
 
