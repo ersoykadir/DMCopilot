@@ -1,0 +1,262 @@
+# DM Copilot — Ürün Vizyonu ve Tasarım Raporu
+
+**Tarih:** 12 Aralık 2026  
+**Proje:** DnDJourney  
+**Durum:** İlk prototip ve tasarım görüşmesi
+
+Bu rapor, DM Copilot hakkında sohbetimizde şu ana kadar konuştuğumuz fikirleri, örnekleri ve kararları bir araya getirir. Yeni özellik veya mimari kararı içermez.
+
+## 1. Motivasyon ve amaç
+
+Altı oyuncudan oluşan haftalık masa oyunu grubuyla Dungeons & Dragons oynamak ve Dungeon Master (DM) olarak oyunu yönetmek hedefleniyor. DM daha önce masaüstü D&D oynamamış olmakla birlikte Podcastia ve Ejder Sofrası gibi D&D podcast'lerine, Baldur's Gate 3 ve Divinity: Original Sin 2 gibi oyunlara aşina.
+
+Player's Handbook ve campaign kitapları okunarak teknik eksikliklerin giderilmesi planlanıyor. Ancak hazırlık ve öğrenme için ayrılabilecek zaman sınırlı.
+
+DM Copilot'un amacı, oyun sırasında DM'e gerçek zamanlı, bağlamsal ve yazılı destek sunmak; DM'lik yaparken üzerindeki bilişsel yükü azaltmak ve bir yandan da oyunu öğrenmesini kolaylaştırmak.
+
+Sistem DM'in yerine karar vermeyecek. DM'e o anda hemen aklına gelmeyebilecek bilgiler, ipuçları (cue'lar) ve alternatifler sunacak.
+
+## 2. Temel çalışma biçimi
+
+- DM oyun masasında oyuncularla konuşarak oyunu normal şekilde yönetecek.
+- Asistan masadaki konuşmaları canlı takip edecek ve oyun bağlamını anlayacak.
+- DM'in sesli soru sormasına gerek kalmayacak.
+- Asistan sesli olarak konuşmaya dahil olmayacak; yalnızca DM'e özel ekranda yazılı çıktı üretecek.
+- Bilgiler sahne ilerledikçe güncellenecek.
+- Oyuncuların immersion'ı korunacak.
+
+Asistan yalnızca bir D&D kural yardımcısı değil, oyunun bütün bağlamına hâkim, DM ile paralel düşünen bir yardımcı DM olarak tasarlanıyor.
+
+## 3. Campaign Memory
+
+Asistan oyun öncesinde DM'in evrenini ve önceden hazırladığı içerikleri bilecek:
+
+- Dünya, lokasyonlar ve karakterler.
+- NPC'ler ve bunlara ait gizli bilgiler.
+- DM'in tasarladığı random event'ler ve olası karşılaşmalar.
+- Hikâye arkları.
+- DM'in oyuncuların yönlenmesini istediği olası yollar.
+- Oyuncuların henüz keşfetmediği içerikler.
+
+Asistan mevcut sahneye uygun campaign bilgilerini öne çıkaracak. DM'in önceden oluşturduğu gerçeklerle yapay zekânın ürettiği öneriler birbirine karıştırılmayacak. Oyuncular zorla önceden planlanmış hikâyeye yönlendirilmeyecek; alternatifler sunulacak.
+
+## 4. Live Game State
+
+Oyuncular hikâyeyle etkileşime girdikçe canlı oyun durumu güncellenecek. DM, anlık olarak şu bilgileri görebilecek:
+
+- Oyuncular nerede?
+- Mevcut sahne nedir?
+- Oyuncular ne yapmaya çalışıyor?
+- Ne öğrendiler?
+- Hangi kararları aldılar?
+- Hikâyenin mevcut durumu nedir?
+
+### Örnek
+
+- **Konum:** Kuzgun Hanı
+- **Sahne:** Keşif
+- **Mevcut durum:** Grup kayıp tüccar Arven'i araştırıyor.
+
+## 5. NPC Assistant ve Roleplay Guide
+
+Oyuncuların o anda etkileşimde bulunduğu veya etkileşime girebileceği NPC'lerle ilgili net bilgiler DM'e gösterilecek.
+
+Bu bilgiler yalnızca NPC'nin bildiği gerçeklerle sınırlı olmayacak; NPC'yi canlandırmayı kolaylaştıran konuşma tarzı, kişilik, motivasyon ve korkuları da içerecek.
+
+### Örnek: Mira
+
+- Mira, Kuzgun Hanı'nın sahibi.
+- Arven'i son gören kişi.
+- Kardeşinin kaçakçılarla ilişkisini gizliyor.
+- Kardeşinin güvenliğinden endişeli.
+- Arven'in eski değirmene gittiğini biliyor.
+- Kısa cümlelerle konuşuyor; kardeşinden bahsedildiğinde tedirginleşiyor ve göz temasından kaçınıyor.
+
+Bu bilgiler, DM'in aynı anda bir karakteri canlandırırken kuralları uygulaması ve hikâyenin devamını düşünmesi sırasında yardımcı olacak.
+
+## 6. Player Knowledge Tracking
+
+DM'in bildikleri ile oyuncuların bildikleri birbirinden ayrılacak.
+
+- Hangi sırlar açığa çıktı?
+- Hangi ipuçları oyuncular tarafından keşfedildi?
+- Hangi bilgiler henüz gizli?
+
+Bu ayrım, DM'in yanlışlıkla gizli bilgileri açıklamamasına ve hikâyenin tutarlılığını korumasına yardımcı olacak.
+
+## 7. Player Character Reference
+
+Masadaki oyuncuların karakterlerine ilişkin bilgiler ayrı bir listede hızlı erişilebilir olacak.
+
+- Karakterlerin sınıfları.
+- Geçmişleri (background).
+- Yetenekleri ve büyüleri.
+- Oyun sırasında ihtiyaç duyulabilecek karakter bilgileri.
+
+Örneğin bir oyuncunun geçmişi, mevcut NPC ile ilginç bir etkileşim fırsatı yaratıyorsa asistan bunu DM'e hatırlatabilecek.
+
+## 8. Rules Assistant
+
+Oyuncular bir aksiyon almaya çalışırken asistan, ilgili D&D mekanikleri hakkında bağlamsal hatırlatmalar sunacak.
+
+- Hangi zar veya ability check'in uygun olabileceği.
+- Modifier'lar ve saving throw'lar.
+- Difficulty Class (DC) önerileri.
+- Büyülerin ve yeteneklerin ilgili mekanikleri.
+- Combat sırasında gerekli kural hatırlatmaları.
+
+Amaç DM'e doğrudan ne yapması gerektiğini söylemek değil, karar verirken faydalanabileceği bilgileri sunmak.
+
+### Örnekler
+
+- Oyuncu Mira'nın tedirginliğini anlamaya çalışıyorsa Wisdom (Insight) check düşünülebilir.
+- Oyuncu Mira'yı ikna etmeye çalışıyorsa Charisma (Persuasion) uygun olabilir; örnek DC 15, koşullara göre değişebilir. İkna, zihin kontrolü değildir.
+- Sıradan diyalog için zar gerekmeyebilir.
+- Bir büyü yapılırken concentration gereksinimi hatırlatılabilir.
+
+## 9. Narrative Assistant
+
+DM'e hikâyenin akışıyla ilgili canlı alternatifler sunacak. Bu bölüm üç tür öneriyi içerecek.
+
+### 9.1. Olası hikâye yönleri
+
+Mevcut sahnenin ilerleyebileceği farklı yollar, DM'in hazırladığı hikâye arklarıyla bağlantılar ve beklenmedik oyuncu kararlarına karşı alternatifler.
+
+Örnek:
+
+- Hancı ile konuşma.
+- Han müşterilerinden bilgi toplama.
+- Mira'nın güvenini kazanma.
+- Kardeşini bulmaları karşılığında Mira'nın yardım teklif etmesi.
+
+### 9.2. Random Event Suggestions
+
+Mevcut sahneye uygun, DM'in isterse kullanabileceği olay önerileri.
+
+Örnek: Islak bir mektup taşıyan yolcu hana girer.
+
+### 9.3. Pacing Assistant
+
+Hikâyenin temposuyla ilgili öneriler sunacak. Oyuncular uzun süredir ilerleyemiyorsa doğal bir ipucu veya yeni bir olay önerilebilecek.
+
+**Alınan karar:** Pacing Assistant ayrı bir modül olmayacak. Olası hikâye yönleri ve random event önerileriyle birlikte Narrative Assistant altında bulunacak.
+
+## 10. Consequence Tracking
+
+Oyuncuların daha önce yaptığı aksiyonların mevcut ve gelecekteki sonuçları takip edilecek.
+
+- Oyuncuların geçmiş kararları.
+- Verdikleri sözler.
+- Edindikleri düşmanlar.
+- NPC'lerle ilişkilerini etkileyen olaylar.
+- Geçmiş aksiyonlarla bağlantılı yeni gelişmeler.
+
+Örneğin oyuncular daha önce bir kaçakçıyı öldürdüyse ve bunun Mira ile mevcut etkileşimde bir sonucu olabilecekse, asistan bu bilgiyi DM'e hatırlatabilir. Mira'nın henüz bundan haberdar olmadığı da ayrıca belirtilebilir.
+
+## 11. Combat Tracker
+
+Combat yönetimi için ayrı bir sayfa bulunacak.
+
+- Initiative sırası.
+- HP.
+- Condition'lar.
+- Action, bonus action ve reaction.
+- Concentration.
+
+**Alınan karar:** Combat sürekli gerçekleşmediği için tracker ana ekranı meşgul etmeyecek. Ana ekrandaki tıklanabilir bir buton üzerinden combat sayfasına geçilebilecek.
+
+## 12. Akıllı önceliklendirme
+
+Asistan, göstereceği bilgileri o anki sahneye ve DM'in ihtiyaçlarına göre önem sırasına koyacak.
+
+Amaç DM'e yirmi tane doğru bilgi göstermektense, tam o anda ihtiyacı olan üç bilgiyi göstermek.
+
+Önceliklendirme üç faktöre göre yapılacak:
+
+| Kriter | Açıklama |
+|---|---|
+| Sahneyle ilgisi | Bilginin mevcut konuşmayla ne kadar ilişkili olduğu. |
+| Aciliyet | Bilgiye ne kadar hızlı ihtiyaç duyulduğu. |
+| Sonuç | Bilginin unutulması durumunda yaratacağı etki. |
+
+### Örnek
+
+Mira'yı canlandırırken bir oyuncu kardeşi hakkında soru sorarsa, şu üç bilgi ön plana çıkarılabilir:
+
+1. **Kritik hatırlatma:** Mira, kardeşinin kaçakçılarla ilişkisini gizliyor.
+2. **Roleplay ipucu:** Bu konu açıldığında tedirginleşir ve göz temasından kaçınır.
+3. **Geçmiş aksiyon:** Oyuncular daha önce bir kaçakçıyı öldürdüler. Mira henüz bunu bilmiyor.
+
+Bu son madde, önceliklendirme mekanizmasını açıklamak için konuşmada verilen varsayımsal bir örnektir.
+
+**Alınan karar:** Önceliklendirme ayrı bir ekran veya modül olmayacak. Bütün asistanın arka planında çalışan bir filtreleme mekanizması olacak. Diğer bilgiler erişilebilir kalırken o anda önemli olanlar öne çıkarılacak.
+
+## 13. Kullanıcı arayüzü
+
+İlk tasarımda ekran üç ana bölüme ayrılmıştı:
+
+- Sol tarafta Live Game State ve sürekli güncellenen oyun özeti.
+- Ortada mevcut sahneyle ilgili mekanik ve NPC bilgileri.
+- Sağ tarafta alternatif hikâye önerileri.
+
+Görüşme sonrasında ana ekranda bulunması kararlaştırılan veya erişilebilir olması istenen bilgiler:
+
+| Bölüm | İçerik |
+|---|---|
+| Live Game State | Anlık hikâye özeti ve mevcut sahne. |
+| Campaign Memory / NPC Assistant | İlgili dünya bilgileri, NPC gerçekleri ve roleplay ipuçları. |
+| Player Knowledge Tracking | DM'in ve oyuncuların bildiklerinin ayrımı. |
+| Player Character Reference | Oyuncu karakterlerine ilişkin hızlı referans listesi. |
+| Rules Assistant | Mevcut aksiyonlara ilişkin kural ipuçları. |
+| Narrative Assistant | Olası hikâye yönleri, random event'ler ve pacing önerileri. |
+| Consequence Tracking | Mevcut sahneyle ilişkili geçmiş kararlar ve sonuçları. |
+| Combat butonu | Ayrı Combat Tracker sayfasına geçiş. |
+
+Ana ekran mümkün olduğunca sade tutulacak. DM sürekli ekran okumak yerine oyuncularına odaklanabilmeli. Asistan sürekli dinlemeli, ancak yalnızca anlamlı değişiklikler olduğunda ekranı güncellemeli.
+
+## 14. İlk prototip ve geri bildirim
+
+İlk prototipte gerçek yapay zekâ ve mikrofon entegrasyonundan bağımsız bir örnek campaign ve konuşma akışı kullanıldı.
+
+Kuzgun Hanı senaryosu üzerinden aşağıdaki bölümler gösterildi:
+
+- Simüle edilen masa konuşması.
+- Live Game State.
+- Campaign Memory.
+- Rules Assistant.
+- Narrative Assistant ve Random Event.
+
+Prototipte sonraki repliğe geçildikçe bilgiler değişiyor. Random event önerisi DM notlarına eklenebiliyor.
+
+HTML dosyası iPhone'da açılamadığı için sohbet içerisinde etkileşimli bir demo da sunuldu. Kullanıcı bu demodaki anlık durum, NPC gerçekleri, olası hikâye yönleri ve random event önerilerini faydalı buldu.
+
+Sonraki görüşmede NPC Roleplay Guide, Player Knowledge Tracking, Player Character Reference ve Consequence Tracking'in eklenmesi uygun görüldü. Combat Tracker'ın ayrı sayfada olması, Pacing Assistant'ın Narrative Assistant'a dahil edilmesi ve önceliklendirmenin arka planda çalışması kararlaştırıldı.
+
+Bu eklemeler henüz ilk prototipe uygulanmadı.
+
+## 15. Konuşulan teknik yaklaşım ve açık konular
+
+Mevcut ChatGPT sesli sohbeti, bir masayı kesintisiz dinleyip gerektiğinde yalnızca yazılı öneriler sunan gizli bir DM ekranı olarak tasarlanmamış. Bu nedenle ayrı bir uygulama geliştirme fikri konuşuldu.
+
+Önerilen yaklaşım basit bir web uygulaması, canlı speech-to-text/transkripsiyon ve LLM entegrasyonundan oluşuyor. DM'in campaign bilgileri, karakter bilgileri ve ilgili D&D kuralları sisteme oyun öncesinde yüklenebilir.
+
+Konuşulan önemli noktalar:
+
+- Yedi kişinin aynı ortamda konuşmasının transkripsiyon doğruluğuna etkisi test edilmeli.
+- Masadaki kişilerin konuşmalarını birbirinden ayırabilmek zor olabilir.
+- Herkesin ses verilerinin işlenmesine onay vermesi gerekir.
+- Asistanın hangi bilginin o anda değerli olduğunu anlaması, canlı transkripsiyon kadar önemli bir tasarım meselesidir.
+- Sistem her konuşmaya yorum yapmamalı ve DM'in dikkatini dağıtmamalı.
+
+Henüz kesinleşmiş bir teknoloji seçimi veya çalışan canlı entegrasyon bulunmuyor.
+
+## 16. Konuşulan geliştirme sırası
+
+1. Örnek campaign ve simüle edilmiş konuşmalarla DM ekranını prototiplemek. İlk demo bu aşamada oluşturuldu.
+2. Kullanıcı geri bildirimleriyle ekranı geliştirmek ve görüşmede kararlaştırılan özellikleri eklemek.
+3. Gerçek LLM entegrasyonuyla önceden hazırlanmış cevaplardan dinamik, bağlamsal çıktılara geçmek.
+4. Canlı transkripsiyon entegrasyonunu ekleyerek gerçek masa konuşmalarıyla çalışmayı test etmek.
+
+---
+
+**Temel tasarım ilkesi:** DM Copilot, DM'in yerine DM'lik yapmayacak. Oyunun immersion'ını koruyarak DM'e doğru zamanda doğru bilgileri sunacak, karar özgürlüğünü DM'e ve oyunculara bırakacak ve oyun sırasında DM'lik öğrenmeyi kolaylaştıracak.
