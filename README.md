@@ -2,6 +2,16 @@
 
 Türkçe, koyu fantezi temalı, desktop-first Dungeon Master kontrol merkezi. İlk çalışan prototip; Kuzgun Hanı’nda kayıp tüccar Arven’i araştıran altı oyunculuk örnek senaryo içerir.
 
+## GitHub Pages
+
+Canlı prototip: **https://ersoykadir.github.io/DMCopilot/**
+
+Uygulama yalnızca statik dosyalarla da çalışır; GitHub Pages üzerinde Node.js sunucusu gerekmez. Göreli varlık yolları `/DMCopilot/` alt dizinini destekler; combat ekranı `#combat` ile açılır. `.nojekyll` dosyası doğrudan statik yayın sağlar.
+
+GitHub deposunda **Settings → Pages → Deploy from a branch** kaynağı olarak `feat/kuzgun-hani-dm-prototype` dalının `/ (root)` klasörü kullanılır. Bu dala gönderilen yeni commit’ler yayını günceller. Prototip PR’ı birleştirildiğinde kaynak `main` olarak değiştirilebilir.
+
+Oyun verileri GitHub’a gönderilmez; tarayıcının yerel kaydında tutulur. Pages alanındaki kayıt, localhost kaydından ayrıdır.
+
 ## Çalıştırma
 
 Node.js 20 veya üstü gerekir. Harici paket, hesap, API anahtarı veya kurulum gerektirmez.
@@ -41,7 +51,7 @@ npm test
 - Modül göster/gizle vardır; sürükle-bırak ve farklı çalışma alanı düzenleri ileri aşamadadır.
 - Mobilde tek kolon, tablette iki ve geniş desktop ekranında çok kolon düzeni. Klavye odağı, içerik atlama, form etiketleri, sekmelerde yön tuşları ve hareket azaltma tercihi desteklenir.
 - Uygulama görselleri, projeye özel hazırlanmış SVG illüstrasyonlarıdır. Yüklenen JPEG referansları değiştirilmeden dokümanlarda tutulur.
-- Ayrı sunucu kaydı, kimlik doğrulama, bulut eşitleme ve barındırılmış dağıtım bu sürümde yok. Geliştirme sunucusu yalnızca bu bilgisayarı dinler.
+- Ayrı sunucu kaydı, kimlik doğrulama, bulut eşitleme bu sürümde yok. GitHub Pages statik yayını desteklenir. Geliştirme sunucusu yalnızca bu bilgisayarı dinler.
 
 ## Dosyalar
 
