@@ -8,7 +8,7 @@ Yayın adresi (Pages etkinleştirildiğinde): **https://ersoykadir.github.io/DMC
 
 Uygulama yalnızca statik dosyalarla da çalışır; GitHub Pages üzerinde Node.js sunucusu gerekmez. Göreli varlık yolları `/DMCopilot/` alt dizinini destekler; combat ekranı `#combat` ile açılır. `.nojekyll` dosyası doğrudan statik yayın sağlar.
 
-GitHub deposunda **Settings → Pages → Deploy from a branch** kaynağı olarak `feat/kuzgun-hani-dm-prototype` dalının `/ (root)` klasörü kullanılır. Bu dala gönderilen yeni commit’ler yayını günceller. Prototip PR’ı birleştirildiğinde kaynak `main` olarak değiştirilebilir.
+GitHub deposunda **Settings → Pages → Source: GitHub Actions** seçilir. `.github/workflows/pages.yml`, `main` veya `feat/kuzgun-hani-dm-prototype` dalına gönderilen commit’lerde kontrolleri/testleri çalıştırır, `npm run build:pages` ile yalnızca web dosyalarını `dist/` içine hazırlar ve Pages’a yayınlar. Yayın sonucu Actions sekmesinden izlenebilir. Sunucu, testler ve Git metadata’sı yayın paketine alınmaz.
 
 Oyun verileri GitHub’a gönderilmez; tarayıcının yerel kaydında tutulur. Pages alanındaki kayıt, localhost kaydından ayrıdır.
 

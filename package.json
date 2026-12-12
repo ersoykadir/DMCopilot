@@ -1,6 +1,16 @@
 {
-  "name": "dm-copilot", "version": "0.1.0", "private": true, "type": "module",
+  "name": "dm-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
   "description": "Kuzgun Hanı — Türkçe DM kontrol merkezi prototipi",
-  "scripts": {"start": "node server.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check app.js && node --check model.js && node --check server.mjs"},
-  "engines": {"node": ">=20"}
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check model.js && node --check server.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
