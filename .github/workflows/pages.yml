@@ -2,7 +2,7 @@ name: Publish DM Copilot to GitHub Pages
 
 on:
   push:
-    branches: [main, feat/kuzgun-hani-dm-prototype]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
