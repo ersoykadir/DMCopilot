@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'Yayınlanacak dal, etiket veya commit (boşsa aşağıdaki PAGES_SOURCE_REF kullanılır)'
+        required: false
+        type: string
+
+# Yayın kaynağı main ile birleştirilmeden değiştirilebilir.
+# İş akışı main üzerinde çalışır; yalnızca site dosyaları bu kaynaktan alınır.
+env:
+  PAGES_SOURCE_REF: feat/solo-dm-practice-scenarios
 
 permissions:
   contents: read
@@ -26,7 +36,7 @@ jobs:
         env:
           GIT_DEFAULT_HASH: sha256
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ inputs.source_ref || env.PAGES_SOURCE_REF }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

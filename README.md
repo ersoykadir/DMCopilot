@@ -8,7 +8,9 @@ Yayın adresi (Pages etkinleştirildiğinde): **https://ersoykadir.github.io/DMC
 
 Uygulama yalnızca statik dosyalarla da çalışır; GitHub Pages üzerinde Node.js sunucusu gerekmez. Göreli varlık yolları `/DMCopilot/` alt dizinini destekler; combat ekranı `#combat` ile açılır. `.nojekyll` dosyası doğrudan statik yayın sağlar.
 
-GitHub deposunda **Settings → Pages → Source: GitHub Actions** seçilir. `.github/workflows/pages.yml`, `main` dalına gönderilen commit’lerde kontrolleri/testleri çalıştırır, `npm run build:pages` ile yalnızca web dosyalarını `dist/` içine hazırlar ve Pages’a yayınlar. Yayın sonucu Actions sekmesinden izlenebilir. Sunucu, testler ve Git metadata’sı yayın paketine alınmaz.
+GitHub deposunda **Settings → Pages → Source: GitHub Actions** seçilir. `.github/workflows/pages.yml`, `main` dalına gönderilen commit’lerde kontrolleri/testleri çalıştırır, `npm run build:pages` ile yalnızca web dosyalarını `dist/` içine hazırlar ve Pages’a yayınlar. Yayın sonucu Actions sekmesinden izlenebilir.
+
+**Yayın kaynağı:** `.github/workflows/pages.yml` içindeki `PAGES_SOURCE_REF`, şu anda `feat/solo-dm-practice-scenarios` dalıdır. İş akışı `main` üzerinde tetiklenir; test ve statik derleme bu kaynak dalın dosyalarında çalışır. Senaryoları `main` ile birleştirmek gerekmez. Manuel **Run workflow** işleminde `source_ref` ile başka dal/etiket/commit seçilebilir; boş bırakılırsa yapılandırılmış kaynak kullanılır. `main` kodunu tekrar yayınlamak için `PAGES_SOURCE_REF: main` yapıp `main` dalına gönderin veya iş akışını `main` üzerinde `source_ref: main` ile başlatın. Her yayın mevcut Pages adresini günceller; ayrı önizleme adresi oluşturmaz. Sunucu, testler ve Git metadata’sı yayın paketine alınmaz.
 
 Oyun verileri GitHub’a gönderilmez; tarayıcının yerel kaydında tutulur. Pages alanındaki kayıt, localhost kaydından ayrıdır.
 
