@@ -1,6 +1,6 @@
-# DM Copilot · Kuzgun Hanı
+# DM Copilot · Solo DM denemeleri
 
-Türkçe, koyu fantezi temalı, desktop-first Dungeon Master kontrol merkezi. İlk çalışan prototip; Kuzgun Hanı’nda kayıp tüccar Arven’i araştıran altı oyunculuk örnek senaryo içerir.
+Türkçe, koyu fantezi temalı, desktop-first Dungeon Master kontrol merkezi. İlk çalışan prototip; Kuzgun Hanı ve beş yeni Türkçe kısa macera içerir. Aynı altı karakterle tek başına DM pratiği yapılabilir; mevcut panel tasarımı ve sabit örnek kapsamı korunur.
 
 ## GitHub Pages
 
@@ -29,7 +29,13 @@ npm test
 
 `npm test` yerel bir HTTP portu açarak smoke kontrolü de yapar. Kısıtlı ortamlarda localhost erişim izni gerekir.
 
-## İlk deneme
+## Senaryo seçimi
+
+Kontrol merkezi ve combat ekranındaki **Senaryo seç** menüsünde **Kuzgun Hanı**, **Tuz Köprüsü**, **Fısıldayan Sarnıç**, **Kül Geçidi Kervanı**, **Cam Maskeler Balosu** ve **Son Fenerin Pazarlığı** bulunur. Notlar, açık bilgiler, hedefler, hafıza, sonuçlar, combat ve test listesi her senaryo için ayrı saklanır; son seçim yenilemede açılır.
+
+**Deneme rehberi ve kontrol listesi** bölümünde kurulum, karar dalları, beklenmedik hamleler ve test soruları bulunur. Hazır akış tek bir olası konuşmadır; farklı dallar ve süre saatleri manuel oynanır. **Bu senaryoyu sıfırla** yalnızca seçili macerayı etkiler. Ayrıntılar: [Solo DM deneme seti](docs/SENARYOLAR.md).
+
+## İlk deneme · Kuzgun Hanı
 
 1. **Sonraki replik** ile beş adımlık örnek masa konuşmasını ilerletin. Özet, sahne ve niyet değişir; kuzey yolu ve değirmen ipuçları belirli adımlarda açılır.
 2. **Sahneyi elle düzenle** ile konum, zaman, hava, niyet ve özeti değiştirin. Düzenleme manuel moda geçirir. Simülasyona dönüp ilerlemek, bu alanları bir sonraki hazır adımın verileriyle değiştirir.
@@ -44,8 +50,8 @@ npm test
 ## Kapsam ve sınırlar
 
 - HTML, CSS, JavaScript modülleri ve Node.js yerleşik HTTP sunucusu; üretim bağımlılığı yok.
-- Bütün oyun verileri aynı tarayıcı ve origin için `localStorage` içinde `dmcopilot.kuzgun.v1` anahtarına kaydedilir. Notlar ve manuel sahne alanları yazarken, diğer kontroller etkileşim sırasında saklanır. Başka cihaz, tarayıcı veya portla eşitlenmez; verileri temizlemek kaydı siler. Kalıcı kayıt engellenirse uyarı çıkar ve uygulama bellekte çalışır.
-- Sürüm uyuşmazlığı veya geçersiz kayıt örnek verilere döner. **Örnek verileri sıfırla** onay ister ve mevcut yerel oyunun yerini alır.
+- Bütün oyun verileri aynı tarayıcı ve origin için `localStorage` içinde `dmcopilot.<senaryo-id>.v1` anahtarlarıyla ayrı kaydedilir. Özgün `dmcopilot.kuzgun.v1` anahtarı ve geçerli eski Kuzgun kayıtları korunur; son seçim `dmcopilot.active-scenario.v1` içindedir. Notlar ve manuel sahne alanları yazarken, diğer kontroller etkileşim sırasında saklanır. Başka cihaz, tarayıcı veya portla eşitlenmez; verileri temizlemek kaydı siler. Kalıcı kayıt engellenirse uyarı çıkar ve uygulama bellekte çalışır.
+- Sürüm uyuşmazlığı veya geçersiz kayıt örnek verilere döner. **Bu senaryoyu sıfırla** onay ister ve yalnızca seçili senaryonun yerel oyununun yerini alır; diğer kayıtlar korunur. Kayıt kullanılamasa da açık sekmedeki geçişlerde senaryolar bellekte ayrı tutulur.
 - Gerçek AI, mikrofon, canlı transkripsiyon ve otomatik önceliklendirme yok. Öneriler **Sabit örnekler** etiketi taşır; eklenen not da örnek olduğunu korur. Pacing, Narrative Assistant’ın **Tempo** sekmesindedir.
 - Kural ipuçları rapordaki örneklerin kısa hatırlatmalarıdır. Tam kurallar, edisyon doğrulaması, otomatik zar/kurtarış, ölüm kurtarışı, büyü çözümleme ve combat otomasyonu içermez. HP 0–azami HP arasında tutulur; geçici HP ve exhaustion seviyesi ayrı modellenmemiştir.
 - Modül göster/gizle vardır; sürükle-bırak ve farklı çalışma alanı düzenleri ileri aşamadadır.
@@ -56,10 +62,11 @@ npm test
 ## Dosyalar
 
 - `index.html`, `styles.css`, `app.js`: arayüz, görünüm ve etkileşimler.
-- `model.js`: senaryo, hazır içerikler, kayıt yükleme, HP ve tur mantığı.
+- `model.js`: senaryoya göre durum, eski kayıt uyumluluğu, ayrı kayıtlar, HP ve tur mantığı.
+- `scenarios.js`, `scenarios/`: mevcut Kuzgun ve beş yeni senaryo, ortak karakterler, deneme rehberleri ve test listeleri.
 - `server.mjs`: bağımlılıksız yerel statik sunucu.
 - `assets/`: özgün SVG sahne ve stilize portreler.
 - `tests/`: Node test runner ile durum ve HTTP kontrolleri.
 - [Özgün ürün raporu](docs/Pasted%20text.txt), [tasarım referansları ve hash kayıtları](docs/REFERENCES.md), [doğrulama raporu](docs/VERIFICATION.md).
 
-Depo incelendiğinde `main` üzerinde yalnızca mevcut MIT `LICENSE` vardı; korunmuştur. Prototip ayrı özellik dalında hazırlanmıştır.
+Depo incelendiğinde `main` üzerinde yalnızca mevcut MIT `LICENSE` vardı; korunmuştur. İlk prototip ayrı özellik dalında hazırlanmıştır. Senaryo seti doğrulaması [SENARYO_DOGRULAMA.md](docs/SENARYO_DOGRULAMA.md) dosyasındadır.

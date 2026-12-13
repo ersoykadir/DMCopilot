@@ -1,0 +1,32 @@
+import {defineScenario,actor,rules} from './shared.js';
+export default defineScenario({
+ id:'tuz',title:'Tuz Köprüsü',subtitle:'Geçiş hakkı · Sosyal gerilim',heading:'Bir köprü, üç ayrı hakikat.',
+ location:'Tuz Köprüsü · Batı kapısı',time:'1. gün · Gün batımı',weather:'Sert rüzgâr',
+ hooks:['Eski geçiş belgesinin yazısını okuyabilir.','Muhafız disiplinini tanır.','Sahte makbuzun mürekkebini ayırt edebilir.','Hasta yolcuların yardım talebini duyar.','İki tarafın da sözünü kesmeden anlaşma kurabilir.','Nehir kıyısındaki sığ geçidi araştırabilir.'],
+ npcs:[
+ {id:'selin',name:'Selin',role:'Köprü yüzbaşısı',tags:['Disiplinli','Yorgun'],fact:'Köprüde geçiş sırası tutuyor; arabalar batı kapısında bekliyor.',motivation:'Nöbetçilerini ödeyip köprüyü açık tutmak.',fear:'Ücretleri zimmetine geçiren amirini açıklarsa askerlerinin cezalandırılması.',voice:'Ölçülü ve resmî konuş; her itirazı defterde bir satır açarak dinle.',quote:'“Geçişi durdurmadım. Geçişin bir bedeli var.”'},
+ {id:'riza',name:'Rıza',role:'Kervan sözcüsü',tags:['Sabırsız','Koruyucu'],fact:'Arabasında ilaç taşıdığını söylüyor ve beklemeye itiraz ediyor.',motivation:'İlaçları bu gece kıyı köyüne ulaştırmak.',fear:'Kaçak ipek bulunursa gerçek ilaçların da alıkonması.',voice:'Hızlı konuş, cümleleri yarıda kes; ilaç sandığını gösterirken sesini alçalt.',quote:'“Mührü sonra tartışırız; ateş beklemez.”'}],
+ secrets:[{id:'receipt',text:'Resmî makbuzda geçiş ücreti 2 gümüş, kapıdaki talep 10 gümüş. Eski makbuz veya ilan aynı farkı gösterir.'},{id:'medicine',text:'Rıza’nın arabasında ilaçlar gerçekten var; alt bölmede kaçak ipek de saklı.'},{id:'orders',text:'Selin fazla ücreti garnizonun ödenmemiş maaşına ayırıyor; amirinin zimmet mektubunu saklıyor.'}],
+ steps:[
+ {speaker:'DM',line:'Kapının ötesinde bir çocuk öksürüyor. Selin defteri kapatıyor; Rıza yumruğunu arabanın tahtasına vuruyor.',scene:'Sosyal gerilim',intent:'Kervanın geçiş sorununu anlamak.',summary:'Grup ücret tartışmasının ortasında Tuz Köprüsü’ne ulaştı.',reveal:null},
+ {speaker:'Eren',line:'İlandaki rakamla istediğiniz para neden farklı?',scene:'Belge karşılaştırma',intent:'Ücret farkını iki tarafa da sormak.',summary:'Eski geçiş makbuzu ile kapıdaki ücret uyuşmuyor; nedenini henüz kimse açıklamadı.',reveal:'receipt'},
+ {speaker:'Sena',line:'Önce ilaçlara bakıp acil olanları geçirebilir miyiz?',scene:'İnceleme',intent:'Hastaların ihtiyacı ile yükün durumunu ayırmak.',summary:'Rıza gönüllü aramada ilaçları ve alt bölmedeki ipeği gösterdi. Bu hazır akışta arama rızayla yapıldı.',reveal:'medicine'},
+ {speaker:'Doran',line:'Selin, bunu herkesin önünde konuşmamız gerekmiyor.',scene:'Güven kurma',intent:'Selin’e özel konuşma fırsatı sunmak.',summary:'Selin, ücretin asker maaşına gittiğini ve sakladığı zimmet mektubunu özel görüşmede açıkladı.',reveal:'orders'},
+ {speaker:'DM',line:'Kapı anahtarı Selin’in elinde. “Ne öneriyorsunuz?” diye soruyor.',scene:'Karar eşiği',intent:'Geçiş, ihbar veya başka rota arasında karar vermek.',summary:'Taraflar bir öneri bekliyor. Anlaşma ve bedeli henüz belirlenmedi; DM seçilen dalı manuel kaydeder.',reveal:null}
+ ],rules,
+ suggestions:{
+ 'Öneriler':[{title:'İki sesi ayır',text:'Selin belge ve düzen, Rıza süre ve insan hayatı üzerinden konuşur. Aynı argümana farklı tepki ver.'},{title:'İpucunu kilitleme',text:'Makbuz verilmezse kapıdaki eski ilanda da resmî fiyat bulunur; farkı görmek için zar şart değil.'}],
+ 'Olası yönler':[{title:'Sınırlı anlaşma',text:'İlaçların geçişine izin, ipeğin emanete alınması ve ertesi gün denetim sözü iki tarafça kabul edilebilir.'},{title:'Mektubu yayımla',text:'Amirin suçu incelenir; Selin görevden alınabilir ve kapı geçici kapanır. Hastaların ihtiyacını ayrı çöz.'},{title:'Sığ geçit',text:'Nehir rotası ücretsizdir; bir saat kaybettirir ve yükü ıslatma riski taşır. Kararı oyuncular versin.'}],
+ 'Rastgele olay':[{title:'İkinci kervan',text:'Bekleyenler çoğalır. Selin kalabalığı sıraya çağırırken Rıza’nın sabrı tükenir.'}],
+ 'Tempo':[{title:'Bedeli görünür yap',text:'Aynı savlar tekrarlanırsa güneşin battığını anlat; otomatik sayaç yok, saati elle güncelle.'}]
+ },
+ goals:['İki tarafın somut talebini öğren','Ücret için iki kanıt kaynağı bul','Geçiş kararının bedelini kaydet'],
+ memory:[{text:'Kıyı köyünde ilaç bekleyen hastalar var.',public:true},{text:'DM hazırlığı: Selin’in amiri parayı çaldı; Selin askerlerini korumaya çalışıyor.',public:false}],
+ consequences:['Hazırlık: Mektup yayımlanırsa Selin’in görevi ve köprünün açık kalması takip edilmeli.'],
+ enemies:[actor('guard-a','Köprü nöbetçisi A',18,15,12),actor('guard-b','Köprü nöbetçisi B',18,15,10)],
+ practice:{duration:'20–25 dk',focus:'Çelişen motivasyonlar, sırların ayrılması ve sosyal dallar',setup:'Hazır akış uzlaşmacı bir örnektir. Bir tur Selin’i, bir tur Rıza’yı canlandır. Sonra sıfırlayıp suçlayıcı yaklaşımı manuel dene. İlerleme: kapı → araba/defter → müzakere → geçiş sonucu.',
+ branches:[{trigger:'İlaçlara öncelik verilip kaçak yük teslim edilir.',response:'Selin ilaçları geçirir; Rıza ipeğin kaybını kabul eder.',outcome:'Köy zamanında yardım alır; Rıza zararını daha sonra telafi etmek ister.'},{trigger:'Mektup kalabalığa okunur.',response:'Nöbetçiler Selin’den emir ister, kapı incelemeye kadar kapanır.',outcome:'Yolsuzluk görünür olur; ilaç için ayrı acil geçiş ayarlanmalıdır.'},{trigger:'Grup köprüyü bırakır.',response:'Nehirdeki sığ geçidi Nehir bulabilir; ip ve yük planını sor.',outcome:'Bir saat gecikme; tedbir yoksa ipek ve bazı ambalajlar ıslanır. Hastalar hâlâ yardım kabul eder.'}],
+ unexpected:{trigger:'Oyuncular köprünün zincirini kesip arabaları zorla geçirmek ister.',response:'Selin önce tahliye ve dur emri verir. Şiddet sürerse iki nöbetçiyi kullan; üçüncü turun sonunda siviller çekilir, Selin ateşkes önerir. Köprü hasarı ve gecikmeyi kaydet.'},
+ combat:'Yalnızca zorla geçişte iki nöbetçi. Amaç öldürmek değil kapıyı tutmaktır; silah bırakılırsa takip etmezler. 0 HP ve teslim olma sonucunu DM belirler.',
+ checklist:['Selin’in resmî sesi ile Rıza’nın aceleci sesine panelden hızlı dönebiliyor muyum?','İpek ve zimmet mektubunu farklı zamanlarda açıp önizlemede ayırabiliyor muyum?','Üç geçiş seçeneğinden birini elle sahneye, diğer bedelleri sonuç takibine yazabiliyor muyum?','Zinciri kesme gibi plansız eylemden combat ekranına geçerken notlar kalıyor mu?','İpucu kaçırılınca ikinci kaynağı sunabiliyor muyum; yoksa panelde ek ipucu alanı mı gerekiyor?']}
+});
