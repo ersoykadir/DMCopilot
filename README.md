@@ -35,6 +35,8 @@ Kontrol merkezi ve combat ekranındaki **Senaryo seç** menüsünde **Kuzgun Han
 
 **Deneme rehberi ve kontrol listesi** bölümünde kurulum, karar dalları, beklenmedik hamleler ve test soruları bulunur. Hazır akış tek bir olası konuşmadır; farklı dallar ve süre saatleri manuel oynanır. **Bu senaryoyu sıfırla** yalnızca seçili macerayı etkiler. Ayrıntılar: [Solo DM deneme seti](docs/SENARYOLAR.md).
 
+**Check yardımcısı**, oyuncu ve NPC eylemlerini on iki genel durum üzerinden değerlendirmen için check, zar gerekmeyen an, sonuç sınırı ve DC başvurusu sunar. NPC kararında amaç/korku/teklif ilişkisini gösterir. **Tuz Köprüsü** için ayrıca belge yerleri ve tam metinleri, Selin’in hazır cevapları ve mektuba giden doğal sorular **Sahne dayanakları · DM** panelindedir. Mektup isteğe bağlıdır; bütün bu hazırlıklar oyuncu önizlemesinde gizlenir.
+
 ## İlk deneme · Kuzgun Hanı
 
 1. **Sonraki replik** ile beş adımlık örnek masa konuşmasını ilerletin. Özet, sahne ve niyet değişir; kuzey yolu ve değirmen ipuçları belirli adımlarda açılır.
@@ -63,6 +65,7 @@ Kontrol merkezi ve combat ekranındaki **Senaryo seç** menüsünde **Kuzgun Han
 
 - `index.html`, `styles.css`, `app.js`: arayüz, görünüm ve etkileşimler.
 - `model.js`: senaryoya göre durum, eski kayıt uyumluluğu, ayrı kayıtlar, HP ve tur mantığı.
+- `checks.js`, `preparation.js`: genel check rehberi ve DM sahne dayanakları.
 - `scenarios.js`, `scenarios/`: mevcut Kuzgun ve beş yeni senaryo, ortak karakterler, deneme rehberleri ve test listeleri.
 - `server.mjs`: bağımlılıksız yerel statik sunucu.
 - `assets/`: özgün SVG sahne ve stilize portreler.
